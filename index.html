@@ -1,0 +1,388 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JØSH-X | Cyber AI</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #030705;
+  color: #00ff66;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+}
+
+header {
+  background: #07110a;
+  padding: 20px;
+  text-align: center;
+  border-bottom: 1px solid #00ff66;
+  box-shadow: 0 0 20px #00ff6622;
+}
+
+.logo {
+  font-size: 30px;
+  font-weight: bold;
+  letter-spacing: 5px;
+  text-shadow: 0 0 15px #00ff66;
+}
+
+.subtitle {
+  color: #8bffa9;
+  font-size: 11px;
+  margin-top: 8px;
+  letter-spacing: 3px;
+}
+
+.status {
+  margin-top: 12px;
+  font-size: 12px;
+  color: #00ff66;
+}
+
+.container {
+  max-width: 750px;
+  margin: 25px auto;
+  padding: 12px;
+}
+
+.welcome {
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.welcome h1 {
+  font-size: 25px;
+  margin-bottom: 12px;
+  text-shadow: 0 0 12px #00ff66;
+}
+
+.welcome p {
+  color: #a0c9ad;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.chatbox {
+  background: #08120b;
+  border: 1px solid #087d37;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 0 25px #00ff6618;
+}
+
+.chat-header {
+  padding: 16px;
+  background: #0b1b10;
+  border-bottom: 1px solid #087d37;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.bot-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #00ff66;
+  color: black;
+  display: grid;
+  place-items: center;
+  font-size: 21px;
+  font-weight: bold;
+}
+
+.chat-header h3 {
+  font-size: 15px;
+}
+
+.chat-header p {
+  font-size: 11px;
+  color: #00ff66;
+  margin-top: 5px;
+}
+
+.messages {
+  height: 390px;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.message {
+  padding: 12px;
+  max-width: 88%;
+  font-size: 14px;
+  line-height: 1.6;
+  border-radius: 10px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.bot {
+  background: #10251a;
+  color: #baffca;
+  border: 1px solid #087d37;
+  align-self: flex-start;
+}
+
+.user {
+  background: #00ff66;
+  color: black;
+  align-self: flex-end;
+  font-weight: 500;
+}
+
+.quick {
+  padding: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  border-top: 1px solid #173b22;
+}
+
+.quick button {
+  background: #10251a;
+  border: 1px solid #087d37;
+  color: #00ff66;
+  padding: 9px;
+  border-radius: 20px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.quick button:hover {
+  background: #00ff66;
+  color: black;
+}
+
+.input-area {
+  display: flex;
+  padding: 12px;
+  gap: 8px;
+  background: #050b07;
+}
+
+.input-area input {
+  flex: 1;
+  min-width: 0;
+  background: #101b13;
+  border: 1px solid #087d37;
+  border-radius: 8px;
+  padding: 13px;
+  color: white;
+  outline: none;
+}
+
+.input-area button {
+  background: #00ff66;
+  border: none;
+  padding: 12px 17px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.info {
+  margin-top: 22px;
+  padding: 17px;
+  background: #08120b;
+  border: 1px solid #087d37;
+  border-radius: 10px;
+}
+
+.info h3 {
+  margin-bottom: 12px;
+}
+
+.info p {
+  color: #a0c9ad;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+footer {
+  text-align: center;
+  padding: 25px 10px;
+  color: #658a70;
+  font-size: 12px;
+}
+
+@media(max-width:450px) {
+  .messages {
+    height: 360px;
+  }
+
+  .logo {
+    font-size: 25px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">JØSH-X</div>
+  <div class="subtitle">CYBER INTELLIGENCE SYSTEM</div>
+  <div class="status">● SYSTEM ONLINE</div>
+</header>
+
+<div class="container">
+
+  <div class="welcome">
+    <h1>WELCOME TO JØSH-X AI</h1>
+    <p>Your digital cybersecurity assistant.<br>
+    Ask questions. Learn security. Protect your digital world.</p>
+  </div>
+
+  <div class="chatbox">
+
+    <div class="chat-header">
+      <div class="bot-icon">X</div>
+      <div>
+        <h3>JØSH-X ASSISTANT</h3>
+        <p>● ONLINE · EDUCATION MODE</p>
+      </div>
+    </div>
+
+    <div class="messages" id="messages">
+      <div class="message bot">
+        SYSTEM INITIALIZED...
+
+        Welcome to JØSH-X.
+
+        I am your cybersecurity learning assistant.
+
+        What would you like to know today?
+      </div>
+    </div>
+
+    <div class="quick">
+      <button onclick="quickAsk('What is cybersecurity?')">Cybersecurity</button>
+      <button onclick="quickAsk('How do I protect my password?')">Password safety</button>
+      <button onclick="quickAsk('What is phishing?')">Phishing</button>
+      <button onclick="quickAsk('Teach me ethical hacking')">Ethical hacking</button>
+    </div>
+
+    <div class="input-area">
+      <input id="userInput"
+        placeholder="Ask JØSH-X anything..."
+        onkeydown="if(event.key==='Enter')sendMessage()">
+
+      <button onclick="sendMessage()">SEND ➤</button>
+    </div>
+
+  </div>
+
+  <div class="info">
+    <h3>🛡️ JØSH-X SECURITY</h3>
+    <p>
+      Learn about digital privacy, secure passwords,
+      online scams, networking and ethical hacking.
+      Use your knowledge responsibly.
+    </p>
+  </div>
+
+</div>
+
+<footer>
+  © 2026 JØSH-X CYBER SECURITY<br>
+  LEARN · PROTECT · DEFEND
+</footer>
+
+<script>
+
+const messages = document.getElementById("messages");
+const input = document.getElementById("userInput");
+
+function addMessage(text, type) {
+  const div = document.createElement("div");
+  div.className = "message " + type;
+  div.textContent = text;
+  messages.appendChild(div);
+  messages.scrollTop = messages.scrollHeight;
+}
+
+function quickAsk(question) {
+  input.value = question;
+  sendMessage();
+}
+
+function getResponse(question) {
+
+  const q = question.toLowerCase();
+
+  if(q.includes("hello") || q.includes("hi")) {
+    return "Welcome to JØSH-X. SYSTEM ONLINE. What cybersecurity topic would you like to explore?";
+  }
+
+  if(q.includes("cybersecurity")) {
+    return "CYBERSECURITY:\n\nCybersecurity is the practice of protecting computers, networks and personal information from digital threats.\n\nImportant areas include network security, data protection and online privacy.";
+  }
+
+  if(q.includes("password")) {
+    return "PASSWORD SECURITY:\n\n1. Use long, unique passwords.\n2. Never share your password.\n3. Use a password manager.\n4. Enable two-factor authentication.\n5. Avoid using personal information in passwords.";
+  }
+
+  if(q.includes("phishing") || q.includes("scam")) {
+    return "PHISHING DETECTION:\n\nPhishing is a trick used to make people reveal private information.\n\nWatch out for:\n- Suspicious links.\n- Fake login pages.\n- Unexpected messages.\n- Requests for passwords or verification codes.\n\nNever enter sensitive details on suspicious websites.";
+  }
+
+  if(q.includes("ethical hacking") || q.includes("hacking")) {
+    return "ETHICAL HACKING:\n\nEthical hacking means testing computer security with permission.\n\nStart learning:\n1. Computer networking.\n2. Linux basics.\n3. Programming fundamentals.\n4. Web security.\n5. Responsible security testing.";
+  }
+
+  if(q.includes("network")) {
+    return "NETWORK SECURITY:\n\nNetwork security protects connected devices and information.\n\nLearn about firewalls, encryption, secure Wi-Fi and network monitoring.";
+  }
+
+  if(q.includes("virus") || q.includes("malware")) {
+    return "MALWARE AWARENESS:\n\nMalware is harmful software.\n\nStay safer by installing trusted updates, avoiding unknown downloads and using reputable security software.";
+  }
+
+  if(q.includes("privacy")) {
+    return "DIGITAL PRIVACY:\n\nKeep personal information private.\nReview app permissions, use secure accounts, avoid sharing verification codes and check website addresses before signing in.";
+  }
+
+  if(q.includes("who are you") || q.includes("your name")) {
+    return "I AM JØSH-X, YOUR CYBERSECURITY LEARNING ASSISTANT.\n\nMY MISSION: HELP YOU LEARN, PROTECT AND DEFEND.";
+  }
+
+  if(q.includes("help")) {
+    return "JØSH-X COMMAND CENTRE:\n\nAsk me about:\n- Cybersecurity\n- Password safety\n- Phishing\n- Ethical hacking\n- Networking\n- Malware\n- Digital privacy";
+  }
+
+  return "I don't have a built-in answer for that yet.\n\nTry asking about cybersecurity, passwords, phishing, ethical hacking, networking or digital privacy.";
+}
+
+function sendMessage() {
+
+  const question = input.value.trim();
+
+  if(!question) return;
+
+  addMessage(question, "user");
+
+  input.value = "";
+
+  setTimeout(() => {
+    const answer = getResponse(question);
+    addMessage(answer, "bot");
+  }, 400);
+}
+
+</script>
+
+</body>
+</html>
